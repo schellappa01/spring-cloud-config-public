@@ -1,0 +1,412 @@
+# ===================================================================
+# SAMPLE CONFIGURATION FOR FIREWALL AUTOMATION POC
+# Spring Boot Application Configuration (YAML Format)
+# ===================================================================
+# DO NOT USE IN PRODUCTION - Contains placeholder values only
+# Replace <PLACEHOLDER> values with actual configuration data
+# ===================================================================
+
+spring:
+  application:
+    name: firewall-automation-service
+  profiles:
+    active: dev
+
+# ===================================================================
+# 1️⃣ EXTERNAL LINKS / URLs (Outbound Firewall Rules)
+# ===================================================================
+external:
+  apis:
+    # Third-party REST APIs
+    payment:
+      stripe:
+        base-url: https://api.stripe.com/v1
+        webhook-url: https://hooks.stripe.com/webhook/<WEBHOOK_ID>
+      paypal:
+        sandbox-url: https://api.sandbox.paypal.com/v2
+        production-url: https://api.paypal.com/v2
+    
+    # OAuth Providers
+    oauth:
+      microsoft:
+        authority: https://login.microsoftonline.com/<TENANT_ID>
+        discovery-url: https://login.microsoftonline.com/<TENANT_ID>/.well-known/openid_configuration
+      okta:
+        domain: https://<ORG>.okta.com
+        authorization-server: https://<ORG>.okta.com/oauth2/default
+      auth0:
+        domain: https://<DOMAIN>.auth0.com
+        audience: https://<DOMAIN>.auth0.com/api/v2/
+    
+    # SOAP Services
+    legacy:
+      customer-service: https://legacy-crm.company.local:8443/CustomerService?wsdl
+      billing-service: https://billing-api.vendor.com/soap/v2.1
+    
+    # Notification Services
+    notification:
+      sendgrid:
+        api-url: https://api.sendgrid.com/v3
+      twilio:
+        api-url: https://api.twilio.com/2010-04-01
+      slack:
+        webhook-url: https://hooks.slack.com/services/<WORKSPACE>/<CHANNEL>/<TOKEN>
+  
+  cloud:
+    # AWS Services
+    aws:
+      s3:
+        bucket-url: https://<BUCKET_NAME>.s3.<REGION>.amazonaws.com
+        endpoint: https://s3.<REGION>.amazonaws.com
+      sqs:
+        queue-url: https://sqs.<REGION>.amazonaws.com/<ACCOUNT_ID>/<QUEUE_NAME>
+      sns:
+        topic-arn: arn:aws:sns:<REGION>:<ACCOUNT_ID>:<TOPIC_NAME>
+      lambda:
+        function-url: https://<FUNCTION_ID>.lambda-url.<REGION>.on.aws/
+    
+    # Azure Services
+    azure:
+      blob:
+        account-url: https://<STORAGE_ACCOUNT>.blob.core.windows.net
+        container-url: https://<STORAGE_ACCOUNT>.blob.core.windows.net/<CONTAINER>
+      servicebus:
+        namespace-url: https://<NAMESPACE>.servicebus.windows.net
+        queue-url: https://<NAMESPACE>.servicebus.windows.net/<QUEUE>
+      keyvault:
+        vault-url: https://<VAULT_NAME>.vault.azure.net
+    
+    # GCP Services
+    gcp:
+      storage:
+        bucket-url: https://storage.googleapis.com/<BUCKET_NAME>
+      pubsub:
+        topic-url: https://pubsub.googleapis.com/v1/projects/<PROJECT_ID>/topics/<TOPIC>
+  
+  monitoring:
+    # Application Performance Monitoring
+    datadog:
+      api-url: https://api.datadoghq.com/api/v1
+      intake-url: https://http-intake.logs.datadoghq.com/v1/input/<API_KEY>
+    newrelic:
+      collector-url: https://collector.newrelic.com
+      insights-url: https://insights-collector.newrelic.com/v1/accounts/<ACCOUNT_ID>
+    splunk:
+      hec-url: https://splunk.company.local:8088/services/collector
+    
+    # Log Aggregation
+    elasticsearch:
+      cloud-url: https://<DEPLOYMENT_ID>.es.io:9243
+    logstash:
+      endpoint: https://logstash.company.local:5044
+
+# ===================================================================
+# 2️⃣ INTERNAL LINKS / URLs (Intra-network Communication)
+# ===================================================================
+internal:
+  microservices:
+    # Core Business Services
+    user-service:
+      url: http://user-service.default.svc.cluster.local:8080
+      health-url: http://user-service.default.svc.cluster.local:8080/actuator/health
+    order-service:
+      url: http://order-service.default.svc.cluster.local:8081
+      graphql-url: http://order-service.default.svc.cluster.local:8081/graphql
+    inventory-service:
+      url: http://inventory-service.default.svc.cluster.local:8082
+      grpc-url: grpc://inventory-service.default.svc.cluster.local:9090
+    payment-service:
+      url: http://payment-service.default.svc.cluster.local:8083
+      websocket-url: ws://payment-service.default.svc.cluster.local:8083/ws
+    
+    # Support Services
+    notification-service:
+      url: http://notification-service.default.svc.cluster.local:8084
+    audit-service:
+      url: http://audit-service.default.svc.cluster.local:8085
+    reporting-service:
+      url: http://reporting-service.default.svc.cluster.local:8086
+  
+  legacy:
+    # On-premises Legacy Systems
+    mainframe:
+      cics-url: http://mainframe.company.local:9080/CICS/CWBA
+      ims-url: http://mainframe.company.local:9081/IMS/tm
+    esb:
+      mule-url: http://esb.company.local:8161/mule/api
+      tibco-url: http://tibco-esb.company.local:7777/tibco/adapter
+    erp:
+      sap-url: http://sap-gateway.company.local:8000/sap/opu/odata/sap
+      oracle-ebs-url: http://oracle-ebs.company.local:8080/OA_HTML
+  
+  infrastructure:
+    # Service Discovery & Configuration
+    eureka:
+      server-url: http://eureka-server.infrastructure.svc.cluster.local:8761/eureka
+    consul:
+      agent-url: http://consul.infrastructure.svc.cluster.local:8500
+    config-server:
+      url: http://config-server.infrastructure.svc.cluster.local:8888
+    
+    # API Gateway
+    gateway:
+      admin-url: http://api-gateway.infrastructure.svc.cluster.local:8080/admin
+      metrics-url: http://api-gateway.infrastructure.svc.cluster.local:8080/metrics
+    
+    # Service Mesh
+    istio:
+      pilot-url: http://istio-pilot.istio-system.svc.cluster.local:15010
+      citadel-url: http://istio-citadel.istio-system.svc.cluster.local:8060
+
+# ===================================================================
+# 3️⃣ DATABASE URLs & CONNECTION STRINGS
+# ===================================================================
+datasource:
+  # Primary Application Database (PostgreSQL)
+  primary:
+    url: jdbc:postgresql://postgres-primary.database.svc.cluster.local:5432/app_db
+    username: <DB_USERNAME>
+    password: <DB_PASSWORD>
+    driver-class-name: org.postgresql.Driver
+  
+  # Read Replica
+  replica:
+    url: jdbc:postgresql://postgres-replica.database.svc.cluster.local:5432/app_db
+    username: <READONLY_USERNAME>
+    password: <READONLY_PASSWORD>
+    driver-class-name: org.postgresql.Driver
+  
+  # Oracle Database (Legacy)
+  oracle:
+    url: jdbc:oracle:thin:@oracle-db.company.local:1521:ORCL
+    username: <ORACLE_USERNAME>
+    password: <ORACLE_PASSWORD>
+    driver-class-name: oracle.jdbc.OracleDriver
+  
+  # MySQL/MariaDB
+  mysql:
+    url: jdbc:mysql://mysql-cluster.database.svc.cluster.local:3306/inventory_db?useSSL=true&requireSSL=true
+    username: <MYSQL_USERNAME>
+    password: <MYSQL_PASSWORD>
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # SQL Server
+  sqlserver:
+    url: jdbc:sqlserver://sqlserver.company.local:1433;databaseName=CRM_DB;encrypt=true;trustServerCertificate=false
+    username: <SQLSERVER_USERNAME>
+    password: <SQLSERVER_PASSWORD>
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+# NoSQL Databases
+nosql:
+  # MongoDB
+  mongodb:
+    uri: mongodb://<MONGO_USERNAME>:<MONGO_PASSWORD>@mongo-cluster.database.svc.cluster.local:27017/analytics_db?authSource=admin&ssl=true
+    database: analytics_db
+  
+  # Redis
+  redis:
+    cluster:
+      nodes: 
+        - redis-node-1.cache.svc.cluster.local:6379
+        - redis-node-2.cache.svc.cluster.local:6379
+        - redis-node-3.cache.svc.cluster.local:6379
+    password: <REDIS_PASSWORD>
+  
+  # Cassandra
+  cassandra:
+    contact-points: 
+      - cassandra-1.database.svc.cluster.local
+      - cassandra-2.database.svc.cluster.local
+      - cassandra-3.database.svc.cluster.local
+    port: 9042
+    keyspace: user_sessions
+    username: <CASSANDRA_USERNAME>
+    password: <CASSANDRA_PASSWORD>
+
+# Cloud Managed Databases
+cloud-databases:
+  # AWS RDS
+  aws-rds:
+    postgresql:
+      url: jdbc:postgresql://<RDS_ENDPOINT>.rds.amazonaws.com:5432/production_db
+      username: <RDS_USERNAME>
+      password: <RDS_PASSWORD>
+    mysql:
+      url: jdbc:mysql://<RDS_MYSQL_ENDPOINT>.rds.amazonaws.com:3306/orders_db
+      username: <RDS_MYSQL_USERNAME>
+      password: <RDS_MYSQL_PASSWORD>
+  
+  # Azure SQL Database
+  azure-sql:
+    url: jdbc:sqlserver://<SERVER>.database.windows.net:1433;database=<DATABASE>;encrypt=true;trustServerCertificate=false;hostNameInCertificate=*.database.windows.net;loginTimeout=30
+    username: <AZURE_SQL_USERNAME>
+    password: <AZURE_SQL_PASSWORD>
+  
+  # Azure Cosmos DB
+  azure-cosmos:
+    uri: https://<COSMOSDB_ACCOUNT>.documents.azure.com:443/
+    key: <COSMOSDB_KEY>
+    database: customer_data
+
+# ===================================================================
+# 4️⃣ FILE PATHS & STORAGE
+# ===================================================================
+storage:
+  local:
+    # Application Configuration
+    config-path: /opt/app/config
+    logs-path: /var/log/application
+    temp-path: /tmp/app-temp
+    uploads-path: /opt/app/uploads
+    
+    # Shared Volumes
+    shared-config: /mnt/shared/config
+    shared-data: /mnt/shared/data
+    backup-path: /mnt/backup/daily
+    
+    # SSL Certificates
+    keystore-path: /etc/ssl/certs/app-keystore.jks
+    truststore-path: /etc/ssl/certs/app-truststore.jks
+    ca-cert-path: /etc/ssl/certs/ca-certificate.pem
+  
+  cloud:
+    # AWS S3
+    s3:
+      config-bucket: s3://<CONFIG_BUCKET>/application/config/
+      data-bucket: s3://<DATA_BUCKET>/uploads/
+      backup-bucket: s3://<BACKUP_BUCKET>/daily-backups/
+      logs-bucket: s3://<LOGS_BUCKET>/application-logs/
+    
+    # Azure Blob Storage
+    azure-blob:
+      config-container: https://<STORAGE_ACCOUNT>.blob.core.windows.net/config/
+      data-container: https://<STORAGE_ACCOUNT>.blob.core.windows.net/data/
+      backup-container: https://<STORAGE_ACCOUNT>.blob.core.windows.net/backups/
+    
+    # Google Cloud Storage
+    gcs:
+      config-bucket: gs://<CONFIG_BUCKET>/config/
+      data-bucket: gs://<DATA_BUCKET>/uploads/
+      backup-bucket: gs://<BACKUP_BUCKET>/backups/
+
+# ===================================================================
+# 5️⃣ MESSAGE BROKERS / QUEUES
+# ===================================================================
+messaging:
+  # RabbitMQ
+  rabbitmq:
+    addresses: 
+      - rabbitmq-node-1.messaging.svc.cluster.local:5672
+      - rabbitmq-node-2.messaging.svc.cluster.local:5672
+      - rabbitmq-node-3.messaging.svc.cluster.local:5672
+    username: <RABBITMQ_USERNAME>
+    password: <RABBITMQ_PASSWORD>
+    virtual-host: /production
+    ssl:
+      enabled: true
+      keystore: /etc/ssl/rabbitmq/client-keystore.p12
+      truststore: /etc/ssl/rabbitmq/client-truststore.p12
+  
+  # Apache Kafka
+  kafka:
+    bootstrap-servers:
+      - kafka-broker-1.messaging.svc.cluster.local:9092
+      - kafka-broker-2.messaging.svc.cluster.local:9092
+      - kafka-broker-3.messaging.svc.cluster.local:9092
+    security:
+      protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+        jaas-config: org.apache.kafka.common.security.plain.PlainLoginModule required username="<KAFKA_USERNAME>" password="<KAFKA_PASSWORD>";
+    ssl:
+      truststore-location: /etc/ssl/kafka/client-truststore.jks
+      keystore-location: /etc/ssl/kafka/client-keystore.jks
+  
+  # ActiveMQ
+  activemq:
+    broker-url: failover:(ssl://activemq-1.messaging.svc.cluster.local:61617,ssl://activemq-2.messaging.svc.cluster.local:61617)
+    username: <ACTIVEMQ_USERNAME>
+    password: <ACTIVEMQ_PASSWORD>
+  
+  # Cloud Message Queues
+  cloud-queues:
+    # AWS SQS
+    aws-sqs:
+      region: us-east-1
+      queues:
+        order-processing: https://sqs.us-east-1.amazonaws.com/<ACCOUNT_ID>/order-processing-queue
+        notification: https://sqs.us-east-1.amazonaws.com/<ACCOUNT_ID>/notification-queue
+        dead-letter: https://sqs.us-east-1.amazonaws.com/<ACCOUNT_ID>/dead-letter-queue
+    
+    # AWS SNS
+    aws-sns:
+      region: us-east-1
+      topics:
+        order-events: arn:aws:sns:us-east-1:<ACCOUNT_ID>:order-events
+        user-notifications: arn:aws:sns:us-east-1:<ACCOUNT_ID>:user-notifications
+    
+    # Azure Service Bus
+    azure-servicebus:
+      connection-string: Endpoint=sb://<NAMESPACE>.servicebus.windows.net/;SharedAccessKeyName=<KEY_NAME>;SharedAccessKey=<ACCESS_KEY>
+      queues:
+        order-processing: order-processing-queue
+        notifications: notification-queue
+      topics:
+        events: event-topic
+
+# ===================================================================
+# ENVIRONMENT-SPECIFIC CONFIGURATIONS
+# ===================================================================
+---
+spring:
+  profiles: dev
+  
+# Development Environment Overrides
+external:
+  apis:
+    payment:
+      stripe:
+        base-url: https://api-dev.stripe.com/v1
+    oauth:
+      microsoft:
+        authority: https://login.microsoftonline.com/<DEV_TENANT_ID>
+
+datasource:
+  primary:
+    url: jdbc:postgresql://postgres-dev.company.local:5432/app_db_dev
+    username: <DEV_DB_USERNAME>
+    password: <DEV_DB_PASSWORD>
+
+---
+spring:
+  profiles: qa
+  
+# QA Environment Overrides
+external:
+  apis:
+    payment:
+      stripe:
+        base-url: https://api-qa.stripe.com/v1
+
+datasource:
+  primary:
+    url: jdbc:postgresql://postgres-qa.company.local:5432/app_db_qa
+    username: <QA_DB_USERNAME>
+    password: <QA_DB_PASSWORD>
+
+---
+spring:
+  profiles: prod
+  
+# Production Environment Overrides
+external:
+  monitoring:
+    datadog:
+      api-url: https://api.datadoghq.com/api/v1
+    
+datasource:
+  primary:
+    url: jdbc:postgresql://postgres-prod-cluster.company.local:5432/app_db_prod
+    username: <PROD_DB_USERNAME>
+    password: <PROD_DB_PASSWORD>
